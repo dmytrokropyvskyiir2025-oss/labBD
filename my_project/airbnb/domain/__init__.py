@@ -11,3 +11,4 @@ from my_project.airbnb.domain.booking_request import BookingRequest
 from my_project.airbnb.domain.payment import Payment
 from my_project.airbnb.domain.payout import Payout
 from my_project.airbnb.domain.review import Review
+from my_project.airbnb.domain.inspection import Inspection

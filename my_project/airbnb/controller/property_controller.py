@@ -30,3 +30,9 @@ class PropertyController(BaseController):
 
     def get_all_with_booking_requests(self):
         return jsonify(nest(self.service.get_all_with_booking_requests(), "booking_requests"))
+
+    def get_inspections(self, item_id):
+        return jsonify(dtos(self.service.get_inspections(item_id)))
+
+    def get_all_with_inspections(self):
+        return jsonify(nest(self.service.get_all_with_inspections(), "inspections"))

@@ -1,4 +1,5 @@
 from my_project.airbnb.dao.booking_request_dao import BookingRequestDAO
+from my_project.airbnb.dao.inspection_dao import InspectionDAO
 from my_project.airbnb.dao.property_dao import PropertyDAO
 from my_project.airbnb.dao.property_photo_dao import PropertyPhotoDAO
 from my_project.airbnb.service.base_service import BaseService
@@ -17,6 +18,7 @@ class PropertyService(BaseService):
         self.property_photo_dao = PropertyPhotoDAO()
         self.booking_request_dao = BookingRequestDAO()
         self.amenity_dao = AmenityDAO()
+        self.inspection_dao = InspectionDAO()
 
     def get_all(self, filters=None):
         filters = filters or {}
@@ -85,3 +87,10 @@ class PropertyService(BaseService):
 
     def get_all_with_booking_requests(self):
         return [(parent, self.booking_request_dao.find_by(property_id=parent.property_id)) for parent in self.dao.find_all()]
+
+    def get_inspections(self, item_id):
+        self.get_by_id(item_id)
+        return self.inspection_dao.find_by(property_id=item_id)
+
+    def get_all_with_inspections(self):
+        return [(parent, self.inspection_dao.find_by(property_id=parent.property_id)) for parent in self.dao.find_all()]

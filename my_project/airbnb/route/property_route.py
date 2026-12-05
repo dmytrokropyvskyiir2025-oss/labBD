@@ -14,6 +14,8 @@ def _register():
     bp.add_url_rule("/with-photos", "get_all_with_photos", c.get_all_with_photos)
     bp.add_url_rule("/<int:item_id>/booking-requests", "get_booking_requests", c.get_booking_requests)
     bp.add_url_rule("/with-booking-requests", "get_all_with_booking_requests", c.get_all_with_booking_requests)
+    bp.add_url_rule("/<int:item_id>/inspections", "get_inspections", c.get_inspections)
+    bp.add_url_rule("/with-inspections", "get_all_with_inspections", c.get_all_with_inspections)
     bp.add_url_rule("/<int:item_id>/amenities", "get_amenities", c.get_amenities)
     bp.add_url_rule("/with-amenities", "get_all_with_amenities", c.get_all_with_amenities)
     bp.add_url_rule("/<int:item_id>/amenities/<int:amenity_id>", "add_amenity",

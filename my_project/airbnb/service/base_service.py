@@ -1,4 +1,4 @@
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError
 
 from my_project.utils.errors import ApiError, translate_integrity_error
 from my_project.utils.extensions import db
@@ -32,7 +32,7 @@ class BaseService:
         try:
             obj = self.dao.create(**fields)
             self.commit()
-        except IntegrityError as e:
+        except DBAPIError as e:
             db.session.rollback()
             raise translate_integrity_error(e)
         return obj
@@ -44,7 +44,7 @@ class BaseService:
         try:
             self.dao.update(obj, fields)
             self.commit()
-        except IntegrityError as e:
+        except DBAPIError as e:
             db.session.rollback()
             raise translate_integrity_error(e)
         return obj
@@ -54,13 +54,13 @@ class BaseService:
         try:
             self.dao.delete(obj)
             self.commit()
-        except IntegrityError as e:
+        except DBAPIError as e:
             db.session.rollback()
             raise translate_integrity_error(e)
 
     def commit(self):
         try:
             db.session.commit()
-        except IntegrityError as e:
+        except DBAPIError as e:
             db.session.rollback()
             raise translate_integrity_error(e)

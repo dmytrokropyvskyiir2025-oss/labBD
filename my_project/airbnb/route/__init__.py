@@ -11,6 +11,9 @@ from my_project.airbnb.route.payment_route import payment_bp
 from my_project.airbnb.route.payout_route import payout_bp
 from my_project.airbnb.route.review_route import review_bp
 
+from my_project.airbnb.route.inspection_route import inspection_bp
+from my_project.airbnb.route.routine_route import routine_bp
+
 
 def register_routes(app):
     app.register_blueprint(country_bp)
@@ -25,3 +28,5 @@ def register_routes(app):
     app.register_blueprint(payment_bp)
     app.register_blueprint(payout_bp)
     app.register_blueprint(review_bp)
+    app.register_blueprint(inspection_bp)
+    app.register_blueprint(routine_bp)
